@@ -2,13 +2,13 @@
 
 #include <stddef.h>
 
-void getJunctionWeights(
+void junctionGetWeights(
 	size_t num,
 	float const radii[],
 	float weights[]
 );
 
-void getJunctionScatter(
+void junctionGetScatter(
 	size_t num,
 	float const weights[],
 	float const pressuresIn[],

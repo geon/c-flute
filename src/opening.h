@@ -16,7 +16,7 @@ typedef struct
 void openingInit(
 	Opening *boundary,
 	float openingRadius,
-	float sampleRate,
+	int sampleRate,
 	float initialOpenness,
 	float endCorrectionFactor
 );

@@ -17,9 +17,8 @@ typedef struct Delay
 	Sample *samples;
 	size_t capacity;
 
-	// TODO: Replace with one common fraction.
-	float start;
-	float length;
+	size_t start;
+	size_t length;
 
 	Source source;
 } Delay;
