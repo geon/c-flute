@@ -5,7 +5,6 @@ void openingInit(
 	Opening *boundary,
 	float openingRadius,
 	int sampleRate,
-	float initialOpenness,
 	float endCorrectionFactor
 )
 {
@@ -25,7 +24,7 @@ void openingInit(
 	boundary->filterState = 0.0f;
 	boundary->prevEscapingFlow = 0.0f;
 
-	boundary->openness = initialOpenness;
+	boundary->openness = 0.0f;
 }
 
 float openingProcessReflection(

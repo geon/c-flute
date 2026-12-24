@@ -1,4 +1,5 @@
 #pragma once
+#include "tube.h"
 
 typedef struct
 {
@@ -11,13 +12,15 @@ typedef struct
 	float prevEscapingFlow; // Differentiator memory for radiation output
 
 	float openness; // 0-1
+
+	Tube *tube;
+	TubeEnd tubeEnd;
 } Opening;
 
 void openingInit(
 	Opening *boundary,
 	float openingRadius,
 	int sampleRate,
-	float initialOpenness,
 	float endCorrectionFactor
 );
 

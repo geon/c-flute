@@ -1,22 +1,28 @@
 #pragma once
 
 #include "delay.h"
-#include "opening.h"
+
+typedef enum
+{
+	TubeEnd_a,
+	TubeEnd_b
+} TubeEnd;
 
 typedef struct
 {
 	float radius;
-	Opening *a;
-	Opening *b;
 	Delay ab;
 	Delay ba;
 } Tube;
+
+void tubeInitSamples(
+	Tube *tube,
+	size_t numSamples
+);
 
 void tubeInit(
 	Tube *tube,
 	int sampleRate,
 	float radius,
-	float length,
-	Opening *a,
-	Opening *b
+	float length
 );
