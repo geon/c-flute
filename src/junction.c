@@ -1,0 +1,62 @@
+#include "junction.h"
+#include "constants.h"
+#include <math.h>
+
+// TODO: Redundant if the calculations use area.
+float getLabiumHoleEffectiveRadius(float width, float height)
+{
+	float area = width * height;
+	return sqrtf(area / M_PI);
+}
+
+// TODO: Replace with areas and a factor.
+float getAcousticAdmittance(float radius)
+{
+	// Directly proportional to the bore/hole area.
+	return M_PI * radius * radius / (speedOfSound * densityOfAir);
+}
+
+void getJunctionWeights(
+	size_t num,
+	float const radii[],
+	float weights[]
+)
+{
+	float admittances[num];
+	for (int i = 0; i < num; ++i)
+	{
+		admittances[i] = getAcousticAdmittance(radii[i]);
+	}
+
+	float admittanceSum = 0;
+	for (int i = 0; i < num; ++i)
+	{
+		admittanceSum += admittances[i];
+	}
+
+	for (int i = 0; i < num; ++i)
+	{
+		weights[i] = 2 * admittances[i] / admittanceSum;
+	}
+}
+
+void getJunctionScatter(
+	size_t num,
+	float const weights[],
+	float const pressuresIn[],
+	float pressuresOut[]
+)
+{
+	// The total pressure in the junction is the weighted sum of the incoming waves.
+	float pressure = 0;
+	for (int i = 0; i < num; ++i)
+	{
+		pressure += pressuresIn[i] * weights[i];
+	}
+
+	// Each branch's outgoing wave is the difference between the total junction pressure and the wave that just arrived from that branch.
+	for (int i = 0; i < num; ++i)
+	{
+		pressuresOut[i] = pressure - pressuresIn[i];
+	}
+}

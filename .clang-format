@@ -7,3 +7,6 @@ AllowShortIfStatementsOnASingleLine: false
 ColumnLimit: 0
 SortIncludes: true
 IndentCaseLabels: true
+AlignAfterOpenBracket: BlockIndent
+BinPackParameters: false
+BinPackArguments: false

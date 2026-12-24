@@ -1,0 +1,16 @@
+#pragma once
+
+#include <stddef.h>
+
+void getJunctionWeights(
+	size_t num,
+	float const radii[],
+	float weights[]
+);
+
+void getJunctionScatter(
+	size_t num,
+	float const weights[],
+	float const pressuresIn[],
+	float pressuresOut[]
+);
