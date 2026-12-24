@@ -1,3 +1,7 @@
+#include <stddef.h>
+
+static const size_t sampleRateDefault = 44100;
+
 // m/s
 static const float speedOfSound = 343.0f;
 
