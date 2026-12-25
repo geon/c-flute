@@ -1,3 +1,5 @@
+#pragma once
+
 #include <stddef.h>
 
 static const size_t sampleRateDefault = 44100;

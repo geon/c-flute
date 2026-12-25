@@ -1,22 +1,22 @@
 #include "constants.h"
-#include "flutes/test.h"
+#include "flutes/recorder.h"
 #include "wav.h"
 #include <stddef.h>
 #include <stdlib.h>
 
-void renderSection(
-	TestFlute *flute,
-	float holeOpenness,
+void renderNote(
+	RecorderFlute *flute,
+	Note note,
 	float *output,
 	size_t numSamples
 )
 {
-	flute->hole.opening.openness = holeOpenness;
+	recorderFluteSetFingers(flute, note);
 
 	for (size_t index = 0; index < numSamples; ++index)
 	{
 		float excitation = index == 0 ? 1.0f : 0.0f;
-		output[index] = testFluteStep(flute, excitation);
+		output[index] = recorderFluteStep(flute, excitation);
 	}
 }
 
@@ -30,16 +30,15 @@ int main()
 		return 1;
 	}
 
-	TestFlute flute;
-	testFluteInit(&flute, sampleRate);
+	RecorderFlute flute;
+	recorderFluteInit(&flute, sampleRate);
 
-	// First second: hole closed. Second second: hole open.
-	renderSection(&flute, 0.0f, samples, sampleRate / 2);
-	renderSection(&flute, 1.0f, samples + sampleRate / 2, sampleRate / 2);
+	renderNote(&flute, noteFromMidi(84), samples, sampleRate / 2);
+	renderNote(&flute, noteFromMidi(86), samples + sampleRate / 2, sampleRate / 2);
 
 	writeWav("gimme.wav", samples, numSamples, sampleRate);
 
-	testFluteDeinit(&flute);
+	recorderFluteDeinit(&flute);
 	free(samples);
 
 	return 0;

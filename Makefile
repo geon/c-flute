@@ -3,9 +3,11 @@ target := build/flute
 src_files := \
 	src/delay.c \
 	src/end-hole.c \
+	src/flutes/recorder.c \
 	src/flutes/test.c \
 	src/junction.c \
 	src/main.c \
+	src/note.c \
 	src/opening.c \
 	src/tone-hole.c \
 	src/tube.c \
@@ -15,8 +17,10 @@ headers := \
 	src/constants.h \
 	src/delay.h \
 	src/end-hole.h \
+	src/flutes/recorder.h \
 	src/flutes/test.h \
 	src/junction.h \
+	src/note.h \
 	src/opening.h \
 	src/tone-hole.h \
 	src/tube.h \
