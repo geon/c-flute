@@ -1,20 +1,16 @@
+#include "tube.h"
 #include "constants.h"
-#include "delay.h"
-
-typedef struct
-{
-	float radius;
-	Delay ab;
-	Delay ba;
-} Tube;
 
 void tubeInitSamples(
 	Tube *tube,
 	size_t numSamples
 )
 {
-	delayInit(&tube->ab, numSamples);
-	delayInit(&tube->ba, numSamples);
+	delayInit(&tube->a.delay, numSamples);
+	delayInit(&tube->b.delay, numSamples);
+
+	tube->a.twin = &tube->b;
+	tube->b.twin = &tube->a;
 }
 
 void tubeInit(

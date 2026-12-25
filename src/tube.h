@@ -2,17 +2,19 @@
 
 #include "delay.h"
 
-typedef enum
+typedef struct HalfTube HalfTube;
+
+struct HalfTube
 {
-	TubeEnd_a,
-	TubeEnd_b
-} TubeEnd;
+	Delay delay; // wave leaving the node that holds this HalfTube
+	HalfTube *twin; // opposite direction
+};
 
 typedef struct
 {
 	float radius;
-	Delay ab;
-	Delay ba;
+	HalfTube a; // leaves end A -> arrives at end B
+	HalfTube b; // leaves end B -> arrives at end A
 } Tube;
 
 void tubeInitSamples(

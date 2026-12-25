@@ -14,8 +14,7 @@ typedef struct
 
 	float openness; // 0-1
 
-	Tube *tube;
-	TubeEnd tubeEnd;
+	HalfTube *tube;
 } Opening;
 
 void openingInit(
