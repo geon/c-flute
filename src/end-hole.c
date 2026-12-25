@@ -13,11 +13,11 @@ void endHoleInit(
 	openingInit(&endHole->opening, holeRadius, sampleRate, endCorrectionFactor);
 	endHole->bore = bore;
 
-	float radii[2] = {
-		boreRadius,
-		holeRadius
+	float areas[2] = {
+		getCircleArea(boreRadius),
+		getCircleArea(holeRadius)
 	};
-	getJunctionWeights(2, radii, endHole->weights);
+	getJunctionWeights(2, areas, endHole->weights);
 }
 
 float endHoleStep(

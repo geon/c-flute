@@ -16,4 +16,6 @@ void getJunctionScatter(
 	float pressuresOut[]
 );
 
+float getCircleArea(float radius);
+
 float getLabiumHoleEffectiveRadius(float width, float height);

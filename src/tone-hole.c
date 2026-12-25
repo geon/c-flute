@@ -17,12 +17,12 @@ void toneHoleInit(
 	toneHole->bore[0] = boreA;
 	toneHole->bore[1] = boreB;
 
-	float radii[3] = {
-		boreRadiusA,
-		boreRadiusB,
-		holeRadius
+	float areas[3] = {
+		getCircleArea(boreRadiusA),
+		getCircleArea(boreRadiusB),
+		getCircleArea(holeRadius)
 	};
-	getJunctionWeights(3, radii, toneHole->weights);
+	getJunctionWeights(3, areas, toneHole->weights);
 }
 
 float toneHoleStep(ToneHole *toneHole)

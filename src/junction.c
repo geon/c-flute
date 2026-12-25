@@ -23,16 +23,10 @@ float getAcousticAdmittance(float radius)
 
 void getJunctionWeights(
 	size_t num,
-	float const radii[],
+	float const areas[],
 	float weights[]
 )
 {
-	float areas[num];
-	for (size_t i = 0; i < num; ++i)
-	{
-		areas[i] = getCircleArea(radii[i]);
-	}
-
 	float areaSum = 0;
 	for (size_t i = 0; i < num; ++i)
 	{
