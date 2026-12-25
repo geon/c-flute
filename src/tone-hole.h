@@ -1,22 +1,22 @@
 #pragma once
 #include "opening.h"
+#include "tube.h"
 
 typedef struct
 {
 	Opening opening;
+	HalfTube *bore[2];
 	float weights[3]; // [0] = bore A, [1] = bore B, [2] = hole
 } ToneHole;
 
 void toneHoleInit(
 	ToneHole *toneHole,
+	HalfTube *boreA,
+	HalfTube *boreB,
 	float boreRadiusA,
 	float boreRadiusB,
 	float holeRadius,
 	int sampleRate
 );
 
-float toneHoleProcess(
-	ToneHole *toneHole,
-	float const pressuresIn[2],
-	float pressuresOut[2]
-);
+float toneHoleStep(ToneHole *toneHole);

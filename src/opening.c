@@ -25,7 +25,8 @@ void openingInit(
 	boundary->prevEscapingFlow = 0.0f;
 	boundary->reflectedPressure = 0.0f;
 
-	boundary->openness = 0.0f;
+	// The bell and plenum holes stay open, so that's a reasonable default.
+	boundary->openness = 1.0f;
 }
 
 float openingProcessReflection(

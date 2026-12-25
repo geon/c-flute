@@ -4,6 +4,8 @@
 
 void toneHoleInit(
 	ToneHole *toneHole,
+	HalfTube *boreA,
+	HalfTube *boreB,
 	float boreRadiusA,
 	float boreRadiusB,
 	float holeRadius,
@@ -11,6 +13,9 @@ void toneHoleInit(
 )
 {
 	openingInit(&toneHole->opening, holeRadius, sampleRate, endCorrectionFactorFlanged);
+
+	toneHole->bore[0] = boreA;
+	toneHole->bore[1] = boreB;
 
 	float radii[3] = {
 		boreRadiusA,
@@ -20,23 +25,19 @@ void toneHoleInit(
 	getJunctionWeights(3, radii, toneHole->weights);
 }
 
-float toneHoleProcess(
-	ToneHole *toneHole,
-	float const pressuresIn[2],
-	float pressuresOut[2]
-)
+float toneHoleStep(ToneHole *toneHole)
 {
 	float allIn[3] = {
-		pressuresIn[0],
-		pressuresIn[1],
+		halfTubePeek(toneHole->bore[0]),
+		halfTubePeek(toneHole->bore[1]),
 		toneHole->opening.reflectedPressure
 	};
 	float allOut[3];
 
 	getJunctionScatter(3, toneHole->weights, allIn, allOut);
 
-	pressuresOut[0] = allOut[0];
-	pressuresOut[1] = allOut[1];
+	halfTubeWrite(toneHole->bore[0], allOut[0]);
+	halfTubeWrite(toneHole->bore[1], allOut[1]);
 
 	OpeningResult result = openingProcess(&toneHole->opening, allOut[2]);
 	toneHole->opening = result.opening;

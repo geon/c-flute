@@ -28,3 +28,9 @@ void tubeInit(
 	float radius,
 	float length
 );
+
+void tubeDeinit(Tube *tube);
+void tubeAdvance(Tube *tube);
+
+float halfTubePeek(const HalfTube *half);
+void halfTubeWrite(HalfTube *half, float sample);

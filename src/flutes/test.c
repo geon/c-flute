@@ -10,20 +10,37 @@ void testFluteInit(TestFlute *flute, int sampleRate)
 	tubeInit(&flute->lowerBore, sampleRate, boreRadius, 0.16f);
 
 	openingInit(&flute->mouth, boreRadius, sampleRate, endCorrectionFactorUnflanged);
-	flute->mouth.openness = 1.0f;
 
 	openingInit(&flute->bell, boreRadius, sampleRate, endCorrectionFactorUnflanged);
-	flute->bell.openness = 1.0f;
 
-	toneHoleInit(&flute->hole, boreRadius, boreRadius, holeRadius, sampleRate);
+	toneHoleInit(
+		&flute->hole,
+		&flute->upperBore.b,
+		&flute->lowerBore.a,
+		boreRadius,
+		boreRadius,
+		holeRadius,
+		sampleRate
+	);
 }
 
 void testFluteDeinit(TestFlute *flute)
 {
-	delayDeinit(&flute->upperBore.a.delay);
-	delayDeinit(&flute->upperBore.b.delay);
-	delayDeinit(&flute->lowerBore.a.delay);
-	delayDeinit(&flute->lowerBore.b.delay);
+	tubeDeinit(&flute->upperBore);
+	tubeDeinit(&flute->lowerBore);
+}
+
+static float stepTubeOpening(
+	Opening *opening,
+	HalfTube *tube,
+	float excitation
+)
+{
+	float incident = halfTubePeek(tube);
+	OpeningResult result = openingProcess(opening, incident);
+	*opening = result.opening;
+	halfTubeWrite(tube, opening->reflectedPressure + excitation);
+	return result.radiatedPressure;
 }
 
 void testFluteProcess(
@@ -35,31 +52,14 @@ void testFluteProcess(
 {
 	for (size_t i = 0; i < numSamples; ++i)
 	{
-		// Phase 1: read all arriving waves before pushing any outgoing waves.
-		float mouthIn = delayPeek(&flute->upperBore.a.twin->delay);
-		float bellIn = delayPeek(&flute->lowerBore.b.twin->delay);
-		float holeIn[2] = {
-			delayPeek(&flute->upperBore.b.twin->delay),
-			delayPeek(&flute->lowerBore.a.twin->delay)
-		};
+		float radiated = 0.0f;
+		radiated += stepTubeOpening(&flute->mouth, &flute->upperBore.a, excitation[i]);
+		radiated += stepTubeOpening(&flute->bell, &flute->lowerBore.b, 0.0f);
+		radiated += toneHoleStep(&flute->hole);
+		output[i] = radiated;
 
-		// Phase 2: process nodes.
-		OpeningResult mouthResult = openingProcess(&flute->mouth, mouthIn);
-		flute->mouth = mouthResult.opening;
-
-		OpeningResult bellResult = openingProcess(&flute->bell, bellIn);
-		flute->bell = bellResult.opening;
-
-		float holeOut[2];
-		float holeRadiated = toneHoleProcess(&flute->hole, holeIn, holeOut);
-
-		output[i] = mouthResult.radiatedPressure + holeRadiated + bellResult.radiatedPressure;
-
-		// Phase 3: push all outgoing waves.
-		delayPush(&flute->upperBore.a.delay, flute->mouth.reflectedPressure + excitation[i]);
-		delayPush(&flute->upperBore.b.delay, holeOut[0]);
-		delayPush(&flute->lowerBore.a.delay, holeOut[1]);
-		delayPush(&flute->lowerBore.b.delay, flute->bell.reflectedPressure);
+		tubeAdvance(&flute->upperBore);
+		tubeAdvance(&flute->lowerBore);
 	}
 }
 

@@ -1,5 +1,4 @@
 #pragma once
-#include "tube.h"
 
 typedef struct
 {
@@ -13,8 +12,6 @@ typedef struct
 	float reflectedPressure; // 1-sample round-trip memory (~3.9 mm wall at 44.1 kHz)
 
 	float openness; // 0-1
-
-	HalfTube *tube;
 } Opening;
 
 void openingInit(

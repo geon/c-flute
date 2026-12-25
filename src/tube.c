@@ -27,3 +27,25 @@ void tubeInit(
 
 	tubeInitSamples(tube, numSamples);
 }
+
+void tubeDeinit(Tube *tube)
+{
+	delayDeinit(&tube->a.delay);
+	delayDeinit(&tube->b.delay);
+}
+
+void tubeAdvance(Tube *tube)
+{
+	delayAdvance(&tube->a.delay);
+	delayAdvance(&tube->b.delay);
+}
+
+float halfTubePeek(const HalfTube *half)
+{
+	return delayPeek(&half->twin->delay);
+}
+
+void halfTubeWrite(HalfTube *half, float sample)
+{
+	delayWrite(&half->delay, sample);
+}
