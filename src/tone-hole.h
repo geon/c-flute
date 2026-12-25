@@ -13,8 +13,8 @@ void toneHoleInit(
 	ToneHole *toneHole,
 	HalfTube *boreA,
 	HalfTube *boreB,
-	float boreRadiusA,
-	float boreRadiusB,
+	float boreCrossSectionAreaA,
+	float boreCrossSectionAreaB,
 	float holeRadius,
 	int sampleRate
 );

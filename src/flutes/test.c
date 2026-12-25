@@ -6,6 +6,7 @@
 void testFluteInit(TestFlute *flute, int sampleRate)
 {
 	const float boreRadius = 0.0075f;
+	const float boreCrossSectionArea = getCircleArea(boreRadius);
 	const float holeRadius = 0.0045f;
 
 	tubeInit(&flute->upperBore, sampleRate, boreRadius, 0.16f);
@@ -18,8 +19,8 @@ void testFluteInit(TestFlute *flute, int sampleRate)
 		&flute->hole,
 		&flute->upperBore.b,
 		&flute->lowerBore.a,
-		boreRadius,
-		boreRadius,
+		boreCrossSectionArea,
+		boreCrossSectionArea,
 		holeRadius,
 		sampleRate
 	);

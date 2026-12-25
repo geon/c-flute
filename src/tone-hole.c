@@ -6,8 +6,8 @@ void toneHoleInit(
 	ToneHole *toneHole,
 	HalfTube *boreA,
 	HalfTube *boreB,
-	float boreRadiusA,
-	float boreRadiusB,
+	float boreCrossSectionAreaA,
+	float boreCrossSectionAreaB,
 	float holeRadius,
 	int sampleRate
 )
@@ -18,8 +18,8 @@ void toneHoleInit(
 	toneHole->bore[1] = boreB;
 
 	float areas[3] = {
-		getCircleArea(boreRadiusA),
-		getCircleArea(boreRadiusB),
+		boreCrossSectionAreaA,
+		boreCrossSectionAreaB,
 		getCircleArea(holeRadius)
 	};
 	getJunctionWeights(3, areas, toneHole->weights);
