@@ -11,8 +11,8 @@ void testFluteInit(TestFlute *flute, int sampleRate)
 	tubeInit(&flute->upperBore, sampleRate, boreRadius, 0.16f);
 	tubeInit(&flute->lowerBore, sampleRate, boreRadius, 0.16f);
 
-	endHoleInit(&flute->mouth, &flute->upperBore.a, getLabiumHoleEffectiveRadius(0.005f, 0.005f), endCorrectionFactorRectangle, sampleRate);
-	endHoleInit(&flute->bell, &flute->lowerBore.b, boreRadius, endCorrectionFactorUnflanged, sampleRate);
+	endHoleInit(&flute->mouth, &flute->upperBore.a, boreRadius, getLabiumHoleEffectiveRadius(0.005f, 0.005f), endCorrectionFactorRectangle, sampleRate);
+	endHoleInit(&flute->bell, &flute->lowerBore.b, boreRadius, boreRadius, endCorrectionFactorUnflanged, sampleRate);
 
 	toneHoleInit(
 		&flute->hole,

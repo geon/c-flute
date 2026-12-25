@@ -2,6 +2,7 @@
 #include "opening.h"
 #include "tube.h"
 
+// TODO: Might be better joined with ToneHole for a generic Hole.
 typedef struct
 {
 	Opening opening;
@@ -12,6 +13,7 @@ typedef struct
 void endHoleInit(
 	EndHole *endHole,
 	HalfTube *bore,
+	float boreRadius,
 	float holeRadius,
 	float endCorrectionFactor,
 	int sampleRate

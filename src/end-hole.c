@@ -5,6 +5,7 @@
 void endHoleInit(
 	EndHole *endHole,
 	HalfTube *bore,
+	float boreRadius,
 	float holeRadius,
 	float endCorrectionFactor,
 	int sampleRate
@@ -13,10 +14,11 @@ void endHoleInit(
 	openingInit(&endHole->opening, holeRadius, sampleRate, endCorrectionFactor);
 	endHole->bore = bore;
 
-	// TODO: Make the weight add up to 1.
-	const float equalWeight = 2.0f / 2;
-	endHole->weights[0] = equalWeight;
-	endHole->weights[1] = equalWeight;
+	float radii[2] = {
+		boreRadius,
+		holeRadius
+	};
+	getJunctionWeights(2, radii, endHole->weights);
 }
 
 float endHoleStep(
@@ -24,9 +26,18 @@ float endHoleStep(
 	float excitation
 )
 {
-	float incident = halfTubePeek(endHole->bore);
-	OpeningResult result = openingProcess(&endHole->opening, incident);
+	float allIn[2] = {
+		halfTubePeek(endHole->bore),
+		endHole->opening.reflectedPressure
+	};
+	float allOut[2];
+
+	getJunctionScatter(2, endHole->weights, allIn, allOut);
+
+	halfTubeWrite(endHole->bore, allOut[0] + excitation);
+
+	OpeningResult result = openingProcess(&endHole->opening, allOut[1]);
 	endHole->opening = result.opening;
-	halfTubeWrite(endHole->bore, endHole->opening.reflectedPressure + excitation);
+
 	return result.radiatedPressure;
 }
