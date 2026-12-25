@@ -31,22 +31,18 @@ void testFluteDeinit(TestFlute *flute)
 	tubeDeinit(&flute->lowerBore);
 }
 
-void testFluteProcess(
+float testFluteStep(
 	TestFlute *flute,
-	const float *excitation,
-	float *output,
-	size_t numSamples
+	float excitation
 )
 {
-	for (size_t i = 0; i < numSamples; ++i)
-	{
-		float radiated = 0.0f;
-		radiated += endHoleStep(&flute->mouth, excitation[i]);
-		radiated += endHoleStep(&flute->bell, 0.0f);
-		radiated += toneHoleStep(&flute->hole);
-		output[i] = radiated;
+	float radiated = 0.0f;
+	radiated += endHoleStep(&flute->mouth, excitation);
+	radiated += endHoleStep(&flute->bell, 0.0f);
+	radiated += toneHoleStep(&flute->hole);
 
-		tubeAdvance(&flute->upperBore);
-		tubeAdvance(&flute->lowerBore);
-	}
+	tubeAdvance(&flute->upperBore);
+	tubeAdvance(&flute->lowerBore);
+
+	return radiated;
 }

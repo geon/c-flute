@@ -18,9 +18,7 @@ void testFluteInit(TestFlute *flute, int sampleRate);
 
 void testFluteDeinit(TestFlute *flute);
 
-void testFluteProcess(
+float testFluteStep(
 	TestFlute *flute,
-	const float *excitation,
-	float *output,
-	size_t numSamples
+	float excitation
 );

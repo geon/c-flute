@@ -4,6 +4,19 @@
 #include <stddef.h>
 #include <stdlib.h>
 
+void testFluteProcess(
+	TestFlute *flute,
+	const float *excitation,
+	float *output,
+	size_t numSamples
+)
+{
+	for (size_t i = 0; i < numSamples; ++i)
+	{
+		output[i] = testFluteStep(flute, excitation[i]);
+	}
+}
+
 void renderSection(
 	TestFlute *flute,
 	float holeOpenness,
