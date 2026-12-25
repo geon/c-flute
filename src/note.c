@@ -3,8 +3,8 @@
 Note noteFromMidi(int noteNumber)
 {
 	Note note;
-	note.noteName = noteNumber / 12;
-	note.octave = (noteNumber % 12) - 2;
+	note.noteName = noteNumber % 12;
+	note.octave = (noteNumber / 12) - 2;
 	return note;
 }
 
