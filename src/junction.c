@@ -27,22 +27,22 @@ void getJunctionWeights(
 	float weights[]
 )
 {
-	float admittances[num];
+	float areas[num];
 	for (size_t i = 0; i < num; ++i)
 	{
-		admittances[i] = getAcousticAdmittance(radii[i]);
+		areas[i] = getCircleArea(radii[i]);
 	}
 
-	float admittanceSum = 0;
+	float areaSum = 0;
 	for (size_t i = 0; i < num; ++i)
 	{
-		admittanceSum += admittances[i];
+		areaSum += areas[i];
 	}
 
 	// Each weight is the branch's share of total area.
 	for (size_t i = 0; i < num; ++i)
 	{
-		weights[i] = admittances[i] / admittanceSum;
+		weights[i] = areas[i] / areaSum;
 	}
 }
 
