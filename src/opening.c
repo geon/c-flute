@@ -23,6 +23,7 @@ void openingInit(
 
 	boundary->filterState = 0.0f;
 	boundary->prevEscapingFlow = 0.0f;
+	boundary->reflectedPressure = 0.0f;
 
 	boundary->openness = 0.0f;
 }
