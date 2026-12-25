@@ -9,11 +9,16 @@ float getLabiumHoleEffectiveRadius(float width, float length)
 	return sqrtf(area / M_PI);
 }
 
+float getCircleArea(float radius)
+{
+	return M_PI * radius * radius;
+}
+
 // TODO: Replace with areas and a factor.
 float getAcousticAdmittance(float radius)
 {
 	// Directly proportional to the bore/hole area.
-	return M_PI * radius * radius / (speedOfSound * densityOfAir);
+	return getCircleArea(radius) / (speedOfSound * densityOfAir);
 }
 
 void getJunctionWeights(

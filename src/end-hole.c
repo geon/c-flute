@@ -1,5 +1,4 @@
 #include "end-hole.h"
-#include "constants.h"
 #include "junction.h"
 
 void endHoleInit(
