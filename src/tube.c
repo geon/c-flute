@@ -16,11 +16,11 @@ void tubeInitSamples(
 void tubeInit(
 	Tube *tube,
 	int sampleRate,
-	float radius,
+	// float radius,
 	float length
 )
 {
-	tube->radius = radius;
+	// tube->radius = radius;
 
 	float waveTravelTime = length / speedOfSound;
 	size_t numSamples = sampleRate * waveTravelTime;

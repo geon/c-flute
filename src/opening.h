@@ -2,7 +2,7 @@
 
 typedef struct
 {
-	// Simulation parameters, calculated from hole radius.
+	// Simulation parameters, calculated from hole area.
 	float feedforward; // 1-pole low-pass feedforward
 	float feedback; // 1-pole low-pass feedback
 
@@ -16,7 +16,7 @@ typedef struct
 
 void openingInit(
 	Opening *boundary,
-	float openingRadius,
+	float openingArea,
 	int sampleRate,
 	float endCorrectionFactor
 );

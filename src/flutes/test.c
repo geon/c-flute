@@ -5,15 +5,14 @@
 
 void testFluteInit(TestFlute *flute, int sampleRate)
 {
-	const float boreRadius = 0.0075f;
-	const float boreCrossSectionArea = getCircleArea(boreRadius);
-	const float holeRadius = 0.0045f;
+	const float boreCrossSectionArea = getCircleArea(0.0075f);
+	const float holeArea = getCircleArea(0.0045f);
 
-	tubeInit(&flute->upperBore, sampleRate, boreRadius, 0.16f);
-	tubeInit(&flute->lowerBore, sampleRate, boreRadius, 0.16f);
+	tubeInit(&flute->upperBore, sampleRate, 0.16f);
+	tubeInit(&flute->lowerBore, sampleRate, 0.16f);
 
-	endHoleInit(&flute->mouth, &flute->upperBore.a, boreRadius, getLabiumHoleEffectiveRadius(0.005f, 0.005f), endCorrectionFactorRectangle, sampleRate);
-	endHoleInit(&flute->bell, &flute->lowerBore.b, boreRadius, boreRadius, endCorrectionFactorUnflanged, sampleRate);
+	endHoleInit(&flute->mouth, &flute->upperBore.a, boreCrossSectionArea, getRectangleArea(0.005f, 0.005f), endCorrectionFactorRectangle, sampleRate);
+	endHoleInit(&flute->bell, &flute->lowerBore.b, boreCrossSectionArea, boreCrossSectionArea, endCorrectionFactorUnflanged, sampleRate);
 
 	toneHoleInit(
 		&flute->hole,
@@ -21,7 +20,7 @@ void testFluteInit(TestFlute *flute, int sampleRate)
 		&flute->lowerBore.a,
 		boreCrossSectionArea,
 		boreCrossSectionArea,
-		holeRadius,
+		holeArea,
 		sampleRate
 	);
 }

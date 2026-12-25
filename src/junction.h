@@ -5,7 +5,7 @@
 
 void getJunctionWeights(
 	size_t num,
-	float const radii[],
+	float const areas[],
 	float weights[]
 );
 
@@ -16,6 +16,8 @@ void getJunctionScatter(
 	float pressuresOut[]
 );
 
+float getRectangleArea(float width, float length);
+
 float getCircleArea(float radius);
 
-float getLabiumHoleEffectiveRadius(float width, float height);
+float getCircleRadius(float area);

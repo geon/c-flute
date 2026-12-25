@@ -2,11 +2,9 @@
 #include "constants.h"
 #include <math.h>
 
-// TODO: Redundant if the calculations use area.
-float getLabiumHoleEffectiveRadius(float width, float length)
+float getRectangleArea(float width, float length)
 {
-	float area = width * length;
-	return sqrtf(area / M_PI);
+	return width * length;
 }
 
 float getCircleArea(float radius)
@@ -14,6 +12,12 @@ float getCircleArea(float radius)
 	return M_PI * radius * radius;
 }
 
+float getCircleRadius(float area)
+{
+	return sqrtf(area / M_PI);
+}
+
+// TODO: Redundant if the calculations use area.
 // TODO: Replace with areas and a factor.
 float getAcousticAdmittance(float radius)
 {

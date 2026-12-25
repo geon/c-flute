@@ -8,11 +8,11 @@ void toneHoleInit(
 	HalfTube *boreB,
 	float boreCrossSectionAreaA,
 	float boreCrossSectionAreaB,
-	float holeRadius,
+	float holeArea,
 	int sampleRate
 )
 {
-	openingInit(&toneHole->opening, holeRadius, sampleRate, endCorrectionFactorFlanged);
+	openingInit(&toneHole->opening, holeArea, sampleRate, endCorrectionFactorFlanged);
 
 	toneHole->bore[0] = boreA;
 	toneHole->bore[1] = boreB;
@@ -20,7 +20,7 @@ void toneHoleInit(
 	float areas[3] = {
 		boreCrossSectionAreaA,
 		boreCrossSectionAreaB,
-		getCircleArea(holeRadius)
+		holeArea
 	};
 	getJunctionWeights(3, areas, toneHole->weights);
 }

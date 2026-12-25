@@ -1,9 +1,10 @@
 #include "opening.h"
 #include "constants.h"
+#include "junction.h"
 
 void openingInit(
 	Opening *boundary,
-	float openingRadius,
+	float openingArea,
 	int sampleRate,
 	float endCorrectionFactor
 )
@@ -12,7 +13,7 @@ void openingInit(
 	// This happens because the area of the wave front can't grow to infinity instantly.
 
 	// The extra distance. Both ways, so 2x.
-	float endCorrectionLength = endCorrectionFactor * openingRadius * 2.0f;
+	float endCorrectionLength = endCorrectionFactor * getCircleRadius(openingArea) * 2.0f;
 	// The travel time.
 	float endCorrectionTime = endCorrectionLength / speedOfSound;
 	// The number of samples.

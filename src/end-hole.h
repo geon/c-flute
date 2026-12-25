@@ -13,8 +13,8 @@ typedef struct
 void endHoleInit(
 	EndHole *endHole,
 	HalfTube *bore,
-	float boreRadius,
-	float holeRadius,
+	float boreCrossSectionArea,
+	float holeArea,
 	float endCorrectionFactor,
 	int sampleRate
 );

@@ -4,18 +4,18 @@
 void endHoleInit(
 	EndHole *endHole,
 	HalfTube *bore,
-	float boreRadius,
-	float holeRadius,
+	float boreCrossSectionArea,
+	float holeArea,
 	float endCorrectionFactor,
 	int sampleRate
 )
 {
-	openingInit(&endHole->opening, holeRadius, sampleRate, endCorrectionFactor);
+	openingInit(&endHole->opening, holeArea, sampleRate, endCorrectionFactor);
 	endHole->bore = bore;
 
 	float areas[2] = {
-		getCircleArea(boreRadius),
-		getCircleArea(holeRadius)
+		boreCrossSectionArea,
+		holeArea
 	};
 	getJunctionWeights(2, areas, endHole->weights);
 }

@@ -12,7 +12,7 @@ struct HalfTube
 
 typedef struct
 {
-	float radius;
+	// float radius;
 	HalfTube a; // leaves end A -> arrives at end B
 	HalfTube b; // leaves end B -> arrives at end A
 } Tube;
@@ -25,7 +25,7 @@ void tubeInitSamples(
 void tubeInit(
 	Tube *tube,
 	int sampleRate,
-	float radius,
+	// float radius,
 	float length
 );
 
