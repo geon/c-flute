@@ -15,4 +15,5 @@ typedef struct Delay
 
 void delayInit(Delay *delay, size_t length);
 void delayDeinit(Delay *delay);
+float delayPeek(const Delay *delay);
 void delayPush(Delay *delay, float sample);

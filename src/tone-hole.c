@@ -38,5 +38,8 @@ float toneHoleProcess(
 	pressuresOut[0] = allOut[0];
 	pressuresOut[1] = allOut[1];
 
-	return openingProcess(&toneHole->opening, allOut[2], &toneHole->opening.reflectedPressure);
+	OpeningResult result = openingProcess(&toneHole->opening, allOut[2]);
+	toneHole->opening = result.opening;
+
+	return result.radiatedPressure;
 }

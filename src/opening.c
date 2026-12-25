@@ -59,22 +59,28 @@ float openingProcessRadiatedPressure(
 // At an open tube end, wavelengths much larger than the tube's radius reflect
 // back into the hole, while wavelengths smaller than the radius radiate out.
 // Returns radiated pressure.
-float openingProcess(
-	Opening *boundary,
-	float incidentPressure,
-	float *reflectedPressure
+OpeningResult openingProcess(
+	const Opening *boundary,
+	float incidentPressure
 )
 {
-	float openIncident = boundary->openness * incidentPressure;
-	float openReflection = -openingProcessReflection(boundary, openIncident);
-	float closedReflection = (1.0f - boundary->openness) * incidentPressure;
+	Opening next = *boundary;
 
-	*reflectedPressure = closedReflection + openReflection;
+	float openIncident = next.openness * incidentPressure;
+	float openReflection = -openingProcessReflection(&next, openIncident);
+	float closedReflection = (1.0f - next.openness) * incidentPressure;
+
+	next.reflectedPressure = closedReflection + openReflection;
 
 	float escapingpressure = openIncident + openReflection;
 
 	// The flow is *proportional* to the pressure. The scaling factor isn't that important.
 	float escapingFlow = escapingpressure;
 
-	return openingProcessRadiatedPressure(boundary, escapingFlow);
+	float radiatedPressure = openingProcessRadiatedPressure(&next, escapingFlow);
+
+	return (OpeningResult){
+		.opening = next,
+		.radiatedPressure = radiatedPressure
+	};
 }

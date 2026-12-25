@@ -23,18 +23,18 @@ void getJunctionWeights(
 )
 {
 	float admittances[num];
-	for (int i = 0; i < num; ++i)
+	for (size_t i = 0; i < num; ++i)
 	{
 		admittances[i] = getAcousticAdmittance(radii[i]);
 	}
 
 	float admittanceSum = 0;
-	for (int i = 0; i < num; ++i)
+	for (size_t i = 0; i < num; ++i)
 	{
 		admittanceSum += admittances[i];
 	}
 
-	for (int i = 0; i < num; ++i)
+	for (size_t i = 0; i < num; ++i)
 	{
 		weights[i] = 2 * admittances[i] / admittanceSum;
 	}
@@ -49,13 +49,13 @@ void getJunctionScatter(
 {
 	// The total pressure in the junction is the weighted sum of the incoming waves.
 	float pressure = 0;
-	for (int i = 0; i < num; ++i)
+	for (size_t i = 0; i < num; ++i)
 	{
 		pressure += pressuresIn[i] * weights[i];
 	}
 
 	// Each branch's outgoing wave is the difference between the total junction pressure and the wave that just arrived from that branch.
-	for (int i = 0; i < num; ++i)
+	for (size_t i = 0; i < num; ++i)
 	{
 		pressuresOut[i] = pressure - pressuresIn[i];
 	}

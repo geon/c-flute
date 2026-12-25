@@ -24,8 +24,13 @@ void openingInit(
 	float endCorrectionFactor
 );
 
-float openingProcess(
-	Opening *boundary,
-	float incidentPressure,
-	float *reflectedPressure
+typedef struct
+{
+	Opening opening;
+	float radiatedPressure;
+} OpeningResult;
+
+OpeningResult openingProcess(
+	const Opening *boundary,
+	float incidentPressure
 );

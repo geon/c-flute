@@ -1,4 +1,5 @@
 #include "delay.h"
+#include <stdlib.h>
 
 void delayInit(Delay *delay, size_t length)
 {
@@ -7,7 +8,7 @@ void delayInit(Delay *delay, size_t length)
 	delay->samples = malloc(length * sizeof(float));
 	delay->start = 0;
 
-	for (int index = 0; index < length; ++index)
+	for (size_t index = 0; index < length; ++index)
 	{
 		delay->samples[index] = 0.0f;
 	}
@@ -22,18 +23,18 @@ void delayDeinit(Delay *delay)
 	delay->samples = NULL;
 }
 
-// Moves both start and end. No explicit pop.
-float delayPush(Delay *delay, float sample)
+float delayPeek(const Delay *delay)
 {
-	float oldest = delay->samples[delay->start];
+	return delay->samples[delay->start];
+}
+
+void delayPush(Delay *delay, float sample)
+{
+	delay->samples[delay->start] = sample;
 
 	delay->start++;
 	if (delay->start >= delay->capacity)
 	{
 		delay->start -= delay->capacity;
 	}
-
-	delay->samples[(delay->start + delay->length) % delay->capacity] = sample;
-
-	return oldest;
 }
