@@ -34,10 +34,10 @@ void getJunctionWeights(
 		admittanceSum += admittances[i];
 	}
 
+	// Each weight is the branch's share of total area.
 	for (size_t i = 0; i < num; ++i)
 	{
-		// TODO: Make the weights add up to 1. The 2 is just an optimization.
-		weights[i] = 2 * admittances[i] / admittanceSum;
+		weights[i] = admittances[i] / admittanceSum;
 	}
 }
 
@@ -48,12 +48,16 @@ void getJunctionScatter(
 	float pressuresOut[]
 )
 {
-	// The total pressure in the junction is the weighted sum of the incoming waves.
-	float pressure = 0;
+	// The average incoming pressure in the junction is the weighted sum of the incoming waves.
+	// `weights` add up to 1.
+	float incomingAverage = 0.0f;
 	for (size_t i = 0; i < num; ++i)
 	{
-		pressure += pressuresIn[i] * weights[i];
+		incomingAverage += pressuresIn[i] * weights[i];
 	}
+
+	// Total junction pressure is 2x the average incoming wave because P = in + out.
+	float pressure = 2.0f * incomingAverage;
 
 	// Each branch's outgoing wave is the difference between the total junction pressure and the wave that just arrived from that branch.
 	for (size_t i = 0; i < num; ++i)
