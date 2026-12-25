@@ -4,19 +4,6 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-void testFluteProcess(
-	TestFlute *flute,
-	const float *excitation,
-	float *output,
-	size_t numSamples
-)
-{
-	for (size_t i = 0; i < numSamples; ++i)
-	{
-		output[i] = testFluteStep(flute, excitation[i]);
-	}
-}
-
 void renderSection(
 	TestFlute *flute,
 	float holeOpenness,
@@ -25,11 +12,10 @@ void renderSection(
 )
 {
 	const size_t blockSize = 64;
-	float excitation[blockSize];
 
 	flute->hole.opening.openness = holeOpenness;
 
-	for (size_t offset = 0; offset < numSamples; offset += blockSize)
+	for (size_t offset = 0; offset < numSamples; ++offset)
 	{
 		size_t count = numSamples - offset;
 		if (count > blockSize)
@@ -37,16 +23,17 @@ void renderSection(
 			count = blockSize;
 		}
 
+		float excitation;
 		for (size_t i = 0; i < count; ++i)
 		{
-			excitation[i] = 0.0f;
+			excitation = 0.0f;
 		}
 		if (offset == 0)
 		{
-			excitation[0] = 1.0f;
+			excitation = 1.0f;
 		}
 
-		testFluteProcess(flute, excitation, output + offset, count);
+		output[offset] = testFluteStep(flute, excitation);
 	}
 }
 
