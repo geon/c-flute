@@ -39,7 +39,7 @@ float toneHoleStep(ToneHole *toneHole)
 	halfTubeWrite(toneHole->bore[0], allOut[0]);
 	halfTubeWrite(toneHole->bore[1], allOut[1]);
 
-	OpeningResult result = openingProcess(&toneHole->opening, allOut[2]);
+	OpeningResult result = openingStep(&toneHole->opening, allOut[2]);
 	toneHole->opening = result.opening;
 
 	return result.radiatedPressure;

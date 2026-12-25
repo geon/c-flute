@@ -35,7 +35,7 @@ float endHoleStep(
 
 	halfTubeWrite(endHole->bore, allOut[0] + excitation);
 
-	OpeningResult result = openingProcess(&endHole->opening, allOut[1]);
+	OpeningResult result = openingStep(&endHole->opening, allOut[1]);
 	endHole->opening = result.opening;
 
 	return result.radiatedPressure;

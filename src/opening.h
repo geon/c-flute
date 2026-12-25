@@ -28,7 +28,7 @@ typedef struct
 	float radiatedPressure;
 } OpeningResult;
 
-OpeningResult openingProcess(
+OpeningResult openingStep(
 	const Opening *boundary,
 	float incidentPressure
 );
