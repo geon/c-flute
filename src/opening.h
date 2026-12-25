@@ -21,6 +21,7 @@ void openingInit(
 	float endCorrectionFactor
 );
 
+// TODO: Only the affected properties should to be returned.
 typedef struct
 {
 	Opening opening;

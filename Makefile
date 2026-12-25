@@ -2,6 +2,7 @@ target := build/flute
 
 src_files := \
 	src/delay.c \
+	src/end-hole.c \
 	src/flutes/test.c \
 	src/junction.c \
 	src/main.c \
@@ -13,6 +14,7 @@ src_files := \
 headers := \
 	src/constants.h \
 	src/delay.h \
+	src/end-hole.h \
 	src/flutes/test.h \
 	src/junction.h \
 	src/opening.h \

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../opening.h"
+#include "../end-hole.h"
 #include "../tone-hole.h"
 #include "../tube.h"
 #include <stddef.h>
@@ -9,8 +9,8 @@ typedef struct
 {
 	Tube upperBore;
 	Tube lowerBore;
-	Opening mouth;
-	Opening bell;
+	EndHole mouth;
+	EndHole bell;
 	ToneHole hole;
 } TestFlute;
 
@@ -21,13 +21,6 @@ void testFluteDeinit(TestFlute *flute);
 void testFluteProcess(
 	TestFlute *flute,
 	const float *excitation,
-	float *output,
-	size_t numSamples
-);
-
-void renderSection(
-	TestFlute *flute,
-	float holeOpenness,
 	float *output,
 	size_t numSamples
 );

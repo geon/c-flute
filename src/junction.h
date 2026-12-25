@@ -15,3 +15,5 @@ void getJunctionScatter(
 	float const pressuresIn[],
 	float pressuresOut[]
 );
+
+float getLabiumHoleEffectiveRadius(float width, float height);

@@ -3,9 +3,9 @@
 #include <math.h>
 
 // TODO: Redundant if the calculations use area.
-float getLabiumHoleEffectiveRadius(float width, float height)
+float getLabiumHoleEffectiveRadius(float width, float length)
 {
-	float area = width * height;
+	float area = width * length;
 	return sqrtf(area / M_PI);
 }
 
@@ -36,6 +36,7 @@ void getJunctionWeights(
 
 	for (size_t i = 0; i < num; ++i)
 	{
+		// TODO: Make the weights add up to 1. The 2 is just an optimization.
 		weights[i] = 2 * admittances[i] / admittanceSum;
 	}
 }
