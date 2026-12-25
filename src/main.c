@@ -11,29 +11,12 @@ void renderSection(
 	size_t numSamples
 )
 {
-	const size_t blockSize = 64;
-
 	flute->hole.opening.openness = holeOpenness;
 
-	for (size_t offset = 0; offset < numSamples; ++offset)
+	for (size_t index = 0; index < numSamples; ++index)
 	{
-		size_t count = numSamples - offset;
-		if (count > blockSize)
-		{
-			count = blockSize;
-		}
-
-		float excitation;
-		for (size_t i = 0; i < count; ++i)
-		{
-			excitation = 0.0f;
-		}
-		if (offset == 0)
-		{
-			excitation = 1.0f;
-		}
-
-		output[offset] = testFluteStep(flute, excitation);
+		float excitation = index == 0 ? 1.0f : 0.0f;
+		output[index] = testFluteStep(flute, excitation);
 	}
 }
 
