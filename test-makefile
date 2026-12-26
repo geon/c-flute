@@ -1,0 +1,21 @@
+target := build/test
+
+src_files := \
+	src/fft.c \
+	src/fft.test.c \
+	src/main.test.c \
+	src/test/test.c \
+
+headers := \
+	src/fft.h \
+	src/fft.test.h \
+	src/test/test.h \
+
+.DELETE_ON_ERROR:
+$(target): Makefile $(src_files) $(headers)
+	clang -Wall -Wextra -o $(target) $(src_files) -lm
+	./$(target)
+
+.PHONY: clean
+clean:
+	rm -f $(target)

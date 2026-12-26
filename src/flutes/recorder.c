@@ -3,6 +3,7 @@
 #include "../end-hole.h"
 #include "../junction.h"
 #include "../note.h"
+#include "../recorder-jet.h"
 #include "test.h"
 #include <assert.h>
 // #include <stdio.h>
@@ -42,6 +43,7 @@ void recorderFluteInit(RecorderFlute *flute, int sampleRate)
 		lastDistance = currentDistance;
 	}
 
+	init_recorder_jet(&flute->jet, &flute->boreSections[0].a, boreCrossSectionArea, getRectangleArea(0.005f, 0.005f), endCorrectionFactorRectangle, sampleRate);
 	endHoleInit(&flute->mouth, &flute->boreSections[0].a, boreCrossSectionArea, getRectangleArea(0.005f, 0.005f), endCorrectionFactorRectangle, sampleRate);
 	endHoleInit(&flute->bell, &flute->boreSections[numBoreSections - 1].b, boreCrossSectionArea, boreCrossSectionArea, endCorrectionFactorUnflanged, sampleRate);
 
@@ -68,10 +70,11 @@ void recorderFluteDeinit(RecorderFlute *flute)
 }
 
 float recorderFluteStep(
-	RecorderFlute *flute,
-	float excitation
+	RecorderFlute *flute
 )
 {
+	float excitation = compute_recorder_jet(&flute->jet, halfTubePeek(flute->mouth.bore), 0.65);
+
 	float radiated = 0.0f;
 	radiated += endHoleStep(&flute->mouth, excitation);
 	radiated += endHoleStep(&flute->bell, 0.0f);
