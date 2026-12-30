@@ -243,7 +243,7 @@ void recorderFluteSetFingers(RecorderFlute *flute, Note note)
 
 	for (size_t toneHoleIndex = 0; toneHoleIndex < numToneHoles; ++toneHoleIndex)
 	{
-		flute->toneHoles[toneHoleIndex].opening.openness =
+		flute->toneHoles[toneHoleIndex].targetOpenness =
 			getOpenness((*fingering)[toneHoleIndex]);
 	}
 

@@ -7,6 +7,9 @@ typedef struct
 	Opening opening;
 	HalfTube *bore[2];
 	float weights[3]; // [0] = bore A, [1] = bore B, [2] = hole
+
+	float targetOpenness; // 0-1, opening.openness ramps smoothly toward this
+	float opennessStepPerSample;
 } ToneHole;
 
 void toneHoleInit(

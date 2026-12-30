@@ -1,6 +1,9 @@
 #include "tone-hole.h"
 #include "constants.h"
 #include "junction.h"
+#include <math.h>
+
+static const float fingerTransitionSeconds = 0.005f; // Time to fully open or close a hole
 
 void toneHoleInit(
 	ToneHole *toneHole,
@@ -23,10 +26,32 @@ void toneHoleInit(
 		holeArea
 	};
 	getJunctionWeights(3, areas, toneHole->weights);
+
+	toneHole->targetOpenness = toneHole->opening.openness;
+	toneHole->opennessStepPerSample = 1.0f / (fingerTransitionSeconds * (float)sampleRate);
+}
+
+static void toneHoleUpdateOpenness(ToneHole *toneHole)
+{
+	float difference = toneHole->targetOpenness - toneHole->opening.openness;
+	if (fabsf(difference) <= toneHole->opennessStepPerSample)
+	{
+		toneHole->opening.openness = toneHole->targetOpenness;
+	}
+	else if (difference > 0.0f)
+	{
+		toneHole->opening.openness += toneHole->opennessStepPerSample;
+	}
+	else
+	{
+		toneHole->opening.openness -= toneHole->opennessStepPerSample;
+	}
 }
 
 float toneHoleStep(ToneHole *toneHole)
 {
+	toneHoleUpdateOpenness(toneHole);
+
 	float allIn[3] = {
 		halfTubePeek(toneHole->bore[0]),
 		halfTubePeek(toneHole->bore[1]),
