@@ -47,8 +47,8 @@ void recorderJetInit(
 	jet->prevBorePressure = 0.0f;
 	jet->flowFilterAlpha = 1.0f - expf(-2.0f * (float)M_PI * jetLowPassCutoffHz / (float)sampleRate);
 	jet->flowFilterState = 0.0f;
-	jet->dcPrevInput = 0.0f;
-	jet->dcPrevOutput = 0.0f;
+	jet->inputDcBlocker = (DcBlocker){0};
+	jet->outputDcBlocker = (DcBlocker){0};
 	jet->randomState = initialRandomSeed;
 
 	jet->windowWidth = windowWidth;
@@ -116,16 +116,16 @@ static float readJetDelay(
 	return jet->delayBuffer[index0] * (1.0f - frac) + jet->delayBuffer[index1] * frac;
 }
 
-static float blockDc(
-	RecorderJet *jet,
+static float dcBlockerStep(
+	DcBlocker *blocker,
 	float input
 )
 {
-	// Prevent constant offset from slowly inflating the bore pressure.
+	// Remove constant offset using a 1-pole DC blocker:
 	// y[n] = x[n] - x[n - 1] + pole * y[n - 1]
-	float output = input - jet->dcPrevInput + dcBlockerPole * jet->dcPrevOutput;
-	jet->dcPrevInput = input;
-	jet->dcPrevOutput = output;
+	float output = input - blocker->prevInput + dcBlockerPole * blocker->prevOutput;
+	blocker->prevInput = input;
+	blocker->prevOutput = output;
 	return output;
 }
 
@@ -137,9 +137,12 @@ float recorderJetStep(
 )
 {
 	// 1. Acoustic flow at the open mouth deflects the emerging air jet.
-	// A gentle low-pass models finite jet thickness so upper modes do not scream.
-	float rawFlow = boreIncomingPressure - boreFlowMemoryFactor * jet->prevBorePressure;
-	jet->prevBorePressure = boreIncomingPressure;
+	// Remove any trapped DC circulating wave first so the jet cannot latch
+	// against the tanh saturation, then apply a gentle low-pass so upper
+	// modes do not scream.
+	float boreAc = dcBlockerStep(&jet->inputDcBlocker, boreIncomingPressure);
+	float rawFlow = boreAc - boreFlowMemoryFactor * jet->prevBorePressure;
+	jet->prevBorePressure = boreAc;
 	jet->flowFilterState += jet->flowFilterAlpha * (rawFlow - jet->flowFilterState);
 	float acousticFlow = jet->flowFilterState;
 
@@ -157,5 +160,5 @@ float recorderJetStep(
 	float rawOutput = jetOutputScale * blowPressure * jetDrive;
 
 	// 5. Remove any DC offset before injecting into the bore.
-	return blockDc(jet, rawOutput);
+	return dcBlockerStep(&jet->outputDcBlocker, rawOutput);
 }

@@ -5,6 +5,12 @@
 
 typedef struct
 {
+	float prevInput;
+	float prevOutput;
+} DcBlocker;
+
+typedef struct
+{
 	// Delay line tracking jet deflection as air travels across the mouth window.
 	float *delayBuffer;
 	size_t delayLength;
@@ -15,9 +21,11 @@ typedef struct
 	float flowFilterAlpha;
 	float flowFilterState;
 
-	// DC-blocker filter memory.
-	float dcPrevInput;
-	float dcPrevOutput;
+	// Prevents trapped DC flow in the bore from latching the jet shut.
+	DcBlocker inputDcBlocker;
+
+	// Prevents the jet from pushing DC pressure into the bore.
+	DcBlocker outputDcBlocker;
 
 	// Random state for turbulent breath noise.
 	uint32_t randomState;
