@@ -5,6 +5,7 @@ src_files := \
 	src/end-hole.c \
 	src/flutes/recorder.c \
 	src/flutes/test.c \
+	src/fractional-delay.c \
 	src/junction.c \
 	src/main.c \
 	src/note.c \
@@ -20,6 +21,7 @@ headers := \
 	src/end-hole.h \
 	src/flutes/recorder.h \
 	src/flutes/test.h \
+	src/fractional-delay.h \
 	src/junction.h \
 	src/note.h \
 	src/opening.h \

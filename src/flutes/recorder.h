@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../end-hole.h"
+#include "../fractional-delay.h"
 #include "../note.h"
 #include "../recorder-jet.h"
 #include "../tone-hole.h"
@@ -13,6 +14,7 @@ static const size_t numToneHoles = 8;
 typedef struct
 {
 	RecorderJet jet;
+	FractionalDelay fractionalDelay;
 	EndHole mouth;
 	EndHole bell;
 	Tube boreSections[numBoreSections];

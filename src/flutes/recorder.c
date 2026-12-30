@@ -6,6 +6,7 @@
 #include "../recorder-jet.h"
 #include "test.h"
 #include <assert.h>
+#include <math.h>
 // #include <stdio.h>
 
 const float holePositions[numBoreSections] = {
@@ -36,13 +37,48 @@ void recorderFluteInit(RecorderFlute *flute, int sampleRate)
 	const float holeArea = getCircleArea(0.0045f);
 	const float mouthWindowWidth = 0.005f;
 
-	float lastDistance = 0;
+	float totalLength = holePositions[numBoreSections - 1];
+	float totalRoundTripSamples = 2.0f * sampleRate * (totalLength / speedOfSound);
+
+	size_t sectionSamples[numBoreSections];
+	size_t integerOneWaySamples = 0;
+
+	float lastDistance = 0.0f;
 	for (size_t index = 0; index < numBoreSections; ++index)
 	{
 		float currentDistance = holePositions[index];
-		tubeInit(&flute->boreSections[index], sampleRate, currentDistance - lastDistance);
+		float exactSamples = sampleRate * ((currentDistance - lastDistance) / speedOfSound);
+		size_t rounded = (size_t)roundf(exactSamples);
+		if (rounded < 1)
+		{
+			rounded = 1;
+		}
+		sectionSamples[index] = rounded;
+		integerOneWaySamples += rounded;
 		lastDistance = currentDistance;
 	}
+
+	// Put the remaining round-trip fraction in a single FractionalDelay at the mouth.
+	// Adjust the last section so the remainder stays in [0.5, 2.5), keeping the
+	// all-pass filter well away from 0.0 without shifting the upper tone holes.
+	float remainder = totalRoundTripSamples - 2.0f * (float)integerOneWaySamples;
+	while (remainder >= 2.5f)
+	{
+		sectionSamples[numBoreSections - 1] += 1;
+		remainder -= 2.0f;
+	}
+	while (remainder < 0.5f && sectionSamples[numBoreSections - 1] > 1)
+	{
+		sectionSamples[numBoreSections - 1] -= 1;
+		remainder += 2.0f;
+	}
+
+	for (size_t index = 0; index < numBoreSections; ++index)
+	{
+		tubeInitSamples(&flute->boreSections[index], sectionSamples[index]);
+	}
+
+	fractionalDelayInit(&flute->fractionalDelay, remainder);
 
 	recorderJetInit(&flute->jet, mouthWindowWidth, sampleRate);
 	endHoleInit(&flute->mouth, &flute->boreSections[0].a, boreCrossSectionArea, getRectangleArea(mouthWindowWidth, mouthWindowWidth), endCorrectionFactorRectangle, sampleRate);
@@ -65,6 +101,7 @@ void recorderFluteInit(RecorderFlute *flute, int sampleRate)
 void recorderFluteDeinit(RecorderFlute *flute)
 {
 	recorderJetDeinit(&flute->jet);
+	fractionalDelayDeinit(&flute->fractionalDelay);
 	for (size_t index = 0; index < numBoreSections; ++index)
 	{
 		tubeDeinit(&flute->boreSections[index]);
@@ -84,6 +121,10 @@ float recorderFluteStep(
 	{
 		radiated += toneHoleStep(&flute->toneHoles[index]);
 	}
+
+	// Apply the single fractional delay to the wave entering the top of the bore.
+	float mouthOut = fractionalDelayStep(&flute->fractionalDelay, flute->mouth.bore->delay.next);
+	halfTubeWrite(flute->mouth.bore, mouthOut);
 
 	for (size_t index = 0; index < numBoreSections; ++index)
 	{
