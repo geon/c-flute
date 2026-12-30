@@ -3,6 +3,7 @@
 #include "../end-hole.h"
 #include "../junction.h"
 #include "../note.h"
+#include "../recorder-jet.h"
 #include "test.h"
 #include <assert.h>
 // #include <stdio.h>
@@ -33,6 +34,7 @@ void recorderFluteInit(RecorderFlute *flute, int sampleRate)
 {
 	const float boreCrossSectionArea = getCircleArea(0.0075f);
 	const float holeArea = getCircleArea(0.0045f);
+	const float mouthWindowWidth = 0.005f;
 
 	float lastDistance = 0;
 	for (size_t index = 0; index < numBoreSections; ++index)
@@ -42,7 +44,8 @@ void recorderFluteInit(RecorderFlute *flute, int sampleRate)
 		lastDistance = currentDistance;
 	}
 
-	endHoleInit(&flute->mouth, &flute->boreSections[0].a, boreCrossSectionArea, getRectangleArea(0.005f, 0.005f), endCorrectionFactorRectangle, sampleRate);
+	recorderJetInit(&flute->jet, mouthWindowWidth, sampleRate);
+	endHoleInit(&flute->mouth, &flute->boreSections[0].a, boreCrossSectionArea, getRectangleArea(mouthWindowWidth, mouthWindowWidth), endCorrectionFactorRectangle, sampleRate);
 	endHoleInit(&flute->bell, &flute->boreSections[numBoreSections - 1].b, boreCrossSectionArea, boreCrossSectionArea, endCorrectionFactorUnflanged, sampleRate);
 
 	for (size_t index = 0; index < numToneHoles; ++index)
@@ -61,6 +64,7 @@ void recorderFluteInit(RecorderFlute *flute, int sampleRate)
 
 void recorderFluteDeinit(RecorderFlute *flute)
 {
+	recorderJetDeinit(&flute->jet);
 	for (size_t index = 0; index < numBoreSections; ++index)
 	{
 		tubeDeinit(&flute->boreSections[index]);
@@ -68,10 +72,11 @@ void recorderFluteDeinit(RecorderFlute *flute)
 }
 
 float recorderFluteStep(
-	RecorderFlute *flute,
-	float excitation
+	RecorderFlute *flute
 )
 {
+	float excitation = recorderJetStep(&flute->jet, halfTubePeek(flute->mouth.bore), 0.50f);
+
 	float radiated = 0.0f;
 	radiated += endHoleStep(&flute->mouth, excitation);
 	radiated += endHoleStep(&flute->bell, 0.0f);

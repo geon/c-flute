@@ -18,8 +18,7 @@ void renderNote(
 
 	for (size_t index = 0; index < numSamples; ++index)
 	{
-		float excitation = index == 0 ? 1.0f : 0.0f;
-		output[index] = recorderFluteStep(flute, excitation);
+		output[index] = recorderFluteStep(flute) * 0.5f;
 	}
 }
 

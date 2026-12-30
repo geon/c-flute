@@ -9,6 +9,7 @@ src_files := \
 	src/main.c \
 	src/note.c \
 	src/opening.c \
+	src/recorder-jet.c \
 	src/tone-hole.c \
 	src/tube.c \
 	src/wav.c \
@@ -22,6 +23,7 @@ headers := \
 	src/junction.h \
 	src/note.h \
 	src/opening.h \
+	src/recorder-jet.h \
 	src/tone-hole.h \
 	src/tube.h \
 	src/wav.h \
