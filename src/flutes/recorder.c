@@ -10,31 +10,42 @@
 // #include <stdio.h>
 
 const float holePositions[numBoreSections] = {
-	// All distances from the top hole. Baroque standard.
-	// Thumb hole
-	12.8f / 100,
-	// B5
-	14.5f / 100,
-	// A5
-	16.8f / 100,
-	// G5
-	19.2f / 100,
-	// F#5 / F5 (23.0 for German)
-	21.5f / 100,
-	// E5
-	23.2f / 100,
-	// D5
-	25.0f / 100,
-	// C#5
-	28.3f / 100,
-	// C5 (open end)
-	31.5f / 100,
+	// Distances from the mouth (meters), tuned bottom-up for this cylindrical bore.
+	// Thumb hole (D6)
+	0.09333f,
+	// B5 / C6
+	0.10889f,
+	// A5 / B5
+	0.11667f,
+	// G5 / A5
+	0.13222f,
+	// F5 / G5
+	0.15556f,
+	// E5 / F5
+	0.17889f,
+	// D5 / E5
+	0.19444f,
+	// C#5 / D5
+	0.22556f,
+	// C5 (open bell end)
+	0.28190f,
+};
+
+// Individual tone-hole radii (meters), fine-tuned alongside holePositions.
+const float holeRadii[numToneHoles] = {
+	0.00381f, // Thumb hole
+	0.00402f, // Hole 1
+	0.00342f, // Hole 2
+	0.00288f, // Hole 3
+	0.00285f, // Hole 4
+	0.00360f, // Hole 5
+	0.00308f, // Hole 6
+	0.00327f, // Hole 7
 };
 
 void recorderFluteInit(RecorderFlute *flute, int sampleRate)
 {
 	const float boreCrossSectionArea = getCircleArea(0.0075f);
-	const float holeArea = getCircleArea(0.0045f);
 	const float mouthWindowWidth = 0.005f;
 
 	float totalLength = holePositions[numBoreSections - 1];
@@ -81,6 +92,7 @@ void recorderFluteInit(RecorderFlute *flute, int sampleRate)
 	fractionalDelayInit(&flute->fractionalDelay, remainder);
 
 	recorderJetInit(&flute->jet, mouthWindowWidth, sampleRate);
+	flute->blowPressure = 0.40f;
 	endHoleInit(&flute->mouth, &flute->boreSections[0].a, boreCrossSectionArea, getRectangleArea(mouthWindowWidth, mouthWindowWidth), endCorrectionFactorRectangle, sampleRate);
 	endHoleInit(&flute->bell, &flute->boreSections[numBoreSections - 1].b, boreCrossSectionArea, boreCrossSectionArea, endCorrectionFactorUnflanged, sampleRate);
 
@@ -92,7 +104,7 @@ void recorderFluteInit(RecorderFlute *flute, int sampleRate)
 			&flute->boreSections[index + 1].a,
 			boreCrossSectionArea,
 			boreCrossSectionArea,
-			holeArea,
+			getCircleArea(holeRadii[index]),
 			sampleRate
 		);
 	}
@@ -112,7 +124,7 @@ float recorderFluteStep(
 	RecorderFlute *flute
 )
 {
-	float excitation = recorderJetStep(&flute->jet, halfTubePeek(flute->mouth.bore), 0.50f);
+	float excitation = recorderJetStep(&flute->jet, halfTubePeek(flute->mouth.bore), flute->blowPressure);
 
 	float radiated = 0.0f;
 	radiated += endHoleStep(&flute->mouth, excitation);
@@ -234,4 +246,13 @@ void recorderFluteSetFingers(RecorderFlute *flute, Note note)
 		flute->toneHoles[toneHoleIndex].opening.openness =
 			getOpenness((*fingering)[toneHoleIndex]);
 	}
+
+	// Like a real recorder, higher notes need slightly firmer blowing pressure
+	// to speak cleanly in their intended register without overblowing low notes.
+	float blowPressure = 0.34f + 0.025f * (float)fingeringIndex;
+	if (blowPressure > 1.0f)
+	{
+		blowPressure = 1.0f;
+	}
+	flute->blowPressure = blowPressure;
 }

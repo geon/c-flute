@@ -15,6 +15,7 @@ typedef struct
 {
 	RecorderJet jet;
 	FractionalDelay fractionalDelay;
+	float blowPressure;
 	EndHole mouth;
 	EndHole bell;
 	Tube boreSections[numBoreSections];

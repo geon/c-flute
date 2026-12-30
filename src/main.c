@@ -18,7 +18,7 @@ void renderNote(
 
 	for (size_t index = 0; index < numSamples; ++index)
 	{
-		output[index] = recorderFluteStep(flute) * 0.5f;
+		output[index] = recorderFluteStep(flute) * 0.3f;
 	}
 }
 
