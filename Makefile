@@ -38,3 +38,7 @@ clean:
 run: $(target)
 	$(target)
 	afplay gimme.wav
+
+.PHONY: test
+test:
+	make --makefile=test-makefile
